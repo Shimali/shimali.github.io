@@ -1,0 +1,1129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shimali Thabassum — Senior Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0f0f;
+  --paper: #f5f2eb;
+  --paper2: #edeae1;
+  --blue: #1B5EA6;
+  --blue-light: #e8f0fb;
+  --gold: #c8962e;
+  --gold-light: #fdf5e4;
+  --border: #d4cfc4;
+  --mono: 'JetBrains Mono', monospace;
+  --serif: 'Instrument Serif', serif;
+  --display: 'Syne', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* ── HEADER ── */
+header {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 48px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 2;
+}
+
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--blue);
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.nav-links a:hover { opacity: 1; }
+
+.header-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 48px 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--blue);
+}
+
+h1.hero-name {
+  font-family: var(--display);
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+h1.hero-name em {
+  font-style: italic;
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--blue);
+}
+
+.hero-title {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ink);
+  opacity: 0.55;
+  margin-top: 20px;
+  letter-spacing: 0.04em;
+}
+
+.hero-tagline {
+  font-size: 18px;
+  font-weight: 500;
+  max-width: 520px;
+  margin-top: 28px;
+  line-height: 1.5;
+  color: var(--ink);
+  opacity: 0.75;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 44px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,94,166,0.3); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--ink);
+  padding: 14px 28px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.btn-outline:hover { border-color: var(--ink); background: var(--paper2); }
+
+.header-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 2;
+}
+
+.stat-cell {
+  padding: 28px 48px;
+  border-right: 1px solid var(--border);
+}
+.stat-cell:last-child { border-right: none; }
+
+.stat-number {
+  font-family: var(--display);
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.stat-number span {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--blue);
+  font-size: 0.7em;
+}
+
+.stat-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.45;
+  margin-top: 6px;
+}
+
+/* ── BIG DECORATIVE NUMBER ── */
+.header-deco {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(160px, 20vw, 280px);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  line-height: 1;
+  user-select: none;
+  z-index: 1;
+  letter-spacing: -0.05em;
+}
+
+/* ── SECTIONS ── */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.section-title {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* ── SKILLS SECTION ── */
+.skills-section {
+  padding: 96px 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.skill-group {
+  background: var(--paper);
+  padding: 32px;
+}
+
+.skill-group-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  padding: 6px 14px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: var(--paper2);
+  letter-spacing: 0.03em;
+}
+
+.skill-tag.primary {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.skill-tag.secondary {
+  background: var(--blue-light);
+  color: var(--blue);
+  border-color: #b5d4f4;
+}
+
+/* ── EXPERIENCE ── */
+.exp-section {
+  padding: 96px 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  gap: 48px;
+  transition: background 0.2s;
+  cursor: default;
+}
+
+.exp-item:hover .exp-main { opacity: 1; }
+
+.exp-meta {
+  padding-top: 4px;
+}
+
+.exp-period {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink);
+  opacity: 0.4;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.exp-company {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.exp-location {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--blue);
+  letter-spacing: 0.04em;
+}
+
+.exp-main { opacity: 0.9; }
+
+.exp-role {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.exp-context {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  opacity: 0.45;
+  margin-bottom: 20px;
+  letter-spacing: 0.03em;
+}
+
+.exp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-bullets li {
+  font-size: 14px;
+  color: var(--ink);
+  opacity: 0.75;
+  padding-left: 18px;
+  position: relative;
+  line-height: 1.55;
+}
+
+.exp-bullets li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-size: 12px;
+}
+
+.exp-bullets li strong {
+  color: var(--ink);
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* ── PROJECTS ── */
+.projects-section {
+  padding: 96px 48px;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--border);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.project-card {
+  background: var(--paper);
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+
+.project-card:hover { background: var(--blue-light); }
+
+.project-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--blue);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.project-name {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.project-desc {
+  font-size: 14px;
+  color: var(--ink);
+  opacity: 0.65;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.stack-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--blue-light);
+  color: var(--blue);
+  border: 1px solid #b5d4f4;
+  letter-spacing: 0.03em;
+}
+
+.project-link {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--blue);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.project-link:hover { border-color: var(--blue); }
+
+.project-arrow {
+  font-size: 16px;
+  position: absolute;
+  bottom: 32px;
+  right: 32px;
+  color: var(--border);
+  transition: color 0.2s, transform 0.2s;
+}
+.project-card:hover .project-arrow { color: var(--blue); transform: translate(4px, -4px); }
+
+/* ── IMPACT ── */
+.impact-section {
+  padding: 96px 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+
+.impact-cell {
+  background: var(--paper);
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.impact-number {
+  font-family: var(--display);
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.impact-unit {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.65em;
+  color: var(--gold);
+}
+
+.impact-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.5;
+  margin-top: 4px;
+}
+
+.impact-desc {
+  font-size: 13px;
+  color: var(--ink);
+  opacity: 0.55;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* ── CERTS ── */
+.certs-section {
+  padding: 96px 48px;
+  background: var(--ink);
+  border-bottom: 1px solid #222;
+}
+
+.certs-section .section-title { color: var(--paper); }
+.certs-section .section-num { color: var(--gold); }
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #2a2a2a;
+  border: 1px solid #2a2a2a;
+}
+
+.cert-card {
+  background: #161616;
+  padding: 36px 32px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  transition: background 0.2s;
+}
+.cert-card:hover { background: #1d1d1d; }
+
+.cert-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.cert-name {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--paper);
+  margin-bottom: 6px;
+}
+
+.cert-issuer {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.cert-validity {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 0.04em;
+}
+
+/* ── FOOTER / CTA ── */
+.footer-cta {
+  padding: 96px 48px;
+  background: var(--blue);
+  text-align: center;
+}
+
+.footer-cta h2 {
+  font-family: var(--display);
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  line-height: 1.05;
+}
+
+.footer-cta h2 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.footer-cta p {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 40px;
+  letter-spacing: 0.03em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.footer-link:hover { transform: translateY(-2px); }
+.footer-link.white { background: #fff; color: var(--blue); }
+.footer-link.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+.footer-bottom {
+  padding: 24px 48px;
+  background: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #444;
+  letter-spacing: 0.06em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+h1.hero-name  { animation: fadeUp 0.6s ease both; animation-delay: 0.2s; }
+.hero-title   { animation: fadeUp 0.6s ease both; animation-delay: 0.3s; }
+.hero-tagline { animation: fadeUp 0.6s ease both; animation-delay: 0.4s; }
+.hero-cta-row { animation: fadeUp 0.6s ease both; animation-delay: 0.5s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .header-nav, .header-hero, .skills-section, .exp-section,
+  .projects-section, .impact-section, .certs-section, .footer-cta, .footer-bottom {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .exp-item { grid-template-columns: 1fr; gap: 12px; }
+  .projects-grid, .impact-grid, .certs-grid, .skills-grid { grid-template-columns: 1fr; }
+  .header-footer { grid-template-columns: 1fr; }
+  .stat-cell { border-right: none; border-bottom: 1px solid var(--border); }
+  .hero-cta-row { flex-direction: column; }
+  .nav-links { display: none; }
+  .header-deco { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-deco">7+</div>
+
+  <nav class="header-nav">
+    <div class="nav-logo">shimali.thabassum · portfolio</div>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-hero">
+    <div class="hero-eyebrow">Available for relocation · Dubai, UAE · 2026</div>
+    <h1 class="hero-name">Shimali<br><em>Thabassum</em></h1>
+    <p class="hero-title">// Senior Software Engineer · Java / Spring Boot · Microservices · AWS</p>
+    <p class="hero-tagline">Building reliable, high-throughput backend systems that scale — and leading the teams that ship them.</p>
+    <div class="hero-cta-row">
+      <a href="mailto:shimalisha18@gmail.com" class="btn-primary">↗ Get in touch</a>
+      <a href="https://www.linkedin.com/in/shimalisha/" target="_blank" class="btn-outline">LinkedIn Profile</a>
+      <a href="https://github.com/Shimali" target="_blank" class="btn-outline">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="header-footer">
+    <div class="stat-cell">
+      <div class="stat-number">7<span>+</span></div>
+      <div class="stat-label">Years of experience</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number">50<span>%</span></div>
+      <div class="stat-label">Faster delivery via AI dev</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number">70<span>%</span></div>
+      <div class="stat-label">Effort saved in Java 21 migration</div>
+    </div>
+  </div>
+</header>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-header">
+    <span class="section-num">01 —</span>
+    <h2 class="section-title">Technical Stack</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages & Frameworks</div>
+      <div class="skill-tags">
+        <span class="skill-tag primary">Java (7 yrs)</span>
+        <span class="skill-tag primary">Spring Boot (6 yrs)</span>
+        <span class="skill-tag secondary">Spring Cloud</span>
+        <span class="skill-tag secondary">Spring WebFlux</span>
+        <span class="skill-tag secondary">Spring Security</span>
+        <span class="skill-tag">JPA / Hibernate</span>
+        <span class="skill-tag">Liquibase</span>
+        <span class="skill-tag">Java 21 · Records · Loom</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Groovy</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Architecture & Messaging</div>
+      <div class="skill-tags">
+        <span class="skill-tag primary">Microservices</span>
+        <span class="skill-tag primary">Event-Driven Arch</span>
+        <span class="skill-tag secondary">Apache Kafka (3 yrs)</span>
+        <span class="skill-tag secondary">RabbitMQ</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">GraphQL</span>
+        <span class="skill-tag">OpenAPI / Swagger</span>
+        <span class="skill-tag">OAuth2 / OIDC</span>
+        <span class="skill-tag">Domain-Driven Design</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Cloud, DevOps & Observability</div>
+      <div class="skill-tags">
+        <span class="skill-tag primary">AWS (Certified)</span>
+        <span class="skill-tag primary">Docker (3 yrs)</span>
+        <span class="skill-tag secondary">AWS ECS</span>
+        <span class="skill-tag secondary">Jenkins CI/CD</span>
+        <span class="skill-tag secondary">Argo CD</span>
+        <span class="skill-tag">Splunk</span>
+        <span class="skill-tag">AWS CloudWatch</span>
+        <span class="skill-tag">SAFe / Agile</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Databases, Testing & AI Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag primary">PostgreSQL (5 yrs)</span>
+        <span class="skill-tag secondary">MongoDB</span>
+        <span class="skill-tag secondary">DynamoDB</span>
+        <span class="skill-tag">JUnit 5 · Mockito</span>
+        <span class="skill-tag">Karate · Selenium</span>
+        <span class="skill-tag">Testcontainers</span>
+        <span class="skill-tag primary">Claude Code</span>
+        <span class="skill-tag secondary">n8n Automation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="section-header">
+    <span class="section-num">02 —</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jul 2025 — Present</div>
+        <div class="exp-company">Cognizant</div>
+        <div class="exp-location">Coimbatore, India</div>
+      </div>
+      <div class="exp-main">
+        <div class="exp-role">Senior Associate – Projects</div>
+        <div class="exp-context">// Technical Lead & Scrum Master · Intuit backend platform</div>
+        <ul class="exp-bullets">
+          <li>Led a team of <strong>7 backend engineers</strong> across sprint cycles, design reviews, and architecture decisions.</li>
+          <li>Reduced delivery time by <strong>50%</strong> through AI-assisted development workflows using Claude Code.</li>
+          <li>Built a Java migration skill and migrated legacy services to <strong>Java 21</strong> — cutting effort by <strong>70%</strong>.</li>
+          <li>Strengthened data privacy compliance contributing to audit-ready controls for Intuit's product suite.</li>
+          <li>Introduced Splunk log workflows that significantly reduced mean time to diagnose production issues.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jan 2022 — Jun 2025</div>
+        <div class="exp-company">HID Global</div>
+        <div class="exp-location">Chennai, India</div>
+      </div>
+      <div class="exp-main">
+        <div class="exp-role">Senior Software Engineer</div>
+        <div class="exp-context">// Java / Spring Boot microservices · AWS ECS · Docker</div>
+        <ul class="exp-bullets">
+          <li>Architected consolidation of a cluster of microservices — reduced operational cost and deployment complexity.</li>
+          <li>Established CI/CD pipelines using Jenkins and AWS ECS for reliable multi-environment deployments.</li>
+          <li>Won <strong>2 innovation grants</strong> in internal contests for physical access control ideas.</li>
+          <li>Mentored junior engineers; <strong>2 promoted to mid-level</strong> roles under active mentorship.</li>
+          <li>Drove code coverage improvements across team-owned services with JUnit 5 and Mockito.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">May 2020 — Jan 2022</div>
+        <div class="exp-company">Propeltech Labs</div>
+        <div class="exp-location">Chennai, India</div>
+      </div>
+      <div class="exp-main">
+        <div class="exp-role">Digital Analyst</div>
+        <div class="exp-context">// REST API development · QA automation · Selenium / Katalon</div>
+        <ul class="exp-bullets">
+          <li>Developed and maintained REST APIs for Java / Spring Boot microservices.</li>
+          <li>Built automated test suites using Selenium (Java) and Katalon (Groovy) for web regression coverage.</li>
+          <li>Automated desktop workflows with Python / Sikuli, reducing manual QA effort across release cycles.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jul 2018 — May 2020</div>
+        <div class="exp-company">Orion India Systems</div>
+        <div class="exp-location">Coimbatore, India</div>
+      </div>
+      <div class="exp-main">
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-context">// Java / J2EE backend · ticketing platform</div>
+        <ul class="exp-bullets">
+          <li>Built backend features for web applications using Java, J2EE, and the Spring framework.</li>
+          <li>Contributed to architectural design of a new ticketing web application alongside senior engineers.</li>
+          <li>Managed schema evolution using Liquibase, JDBC, SQL, and PostgreSQL.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="section-header">
+    <span class="section-num">03 —</span>
+    <h2 class="section-title">Featured Projects</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-name">Event-Driven Order Service</div>
+      <div class="project-desc">Production-grade microservice demonstrating the Outbox pattern, Kafka dead-letter queue handling, Testcontainers integration tests, and Docker Compose local dev setup.</div>
+      <div class="project-stack">
+        <span class="stack-pill">Spring Boot</span>
+        <span class="stack-pill">Apache Kafka</span>
+        <span class="stack-pill">PostgreSQL</span>
+        <span class="stack-pill">Docker</span>
+        <span class="stack-pill">Testcontainers</span>
+      </div>
+      <a href="https://github.com/Shimali" class="project-link">View on GitHub ↗</a>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-name">Java 21 Migration Playbook</div>
+      <div class="project-desc">Step-by-step guide for migrating Java 8/11 services to Java 21. Covers Records, Sealed Classes, Pattern Matching, and Virtual Threads — includes the Claude Code skill used in production.</div>
+      <div class="project-stack">
+        <span class="stack-pill">Java 21</span>
+        <span class="stack-pill">Spring Boot 3.x</span>
+        <span class="stack-pill">Claude Code</span>
+        <span class="stack-pill">Virtual Threads</span>
+      </div>
+      <a href="https://github.com/Shimali" class="project-link">View on GitHub ↗</a>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-name">Microservice Chassis Template</div>
+      <div class="project-desc">Opinionated Spring Boot template for greenfield microservices. Includes OAuth2 / OIDC security, OpenAPI docs, structured logging, health checks, and a Jenkins + AWS ECS deploy pipeline.</div>
+      <div class="project-stack">
+        <span class="stack-pill">Spring Boot</span>
+        <span class="stack-pill">Spring Cloud</span>
+        <span class="stack-pill">OAuth2</span>
+        <span class="stack-pill">Docker</span>
+        <span class="stack-pill">Jenkins</span>
+        <span class="stack-pill">AWS ECS</span>
+      </div>
+      <a href="https://github.com/Shimali" class="project-link">View on GitHub ↗</a>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-name">AI Dev Workflow Demos</div>
+      <div class="project-desc">Real-world AI-assisted development experiments — Java migration skill definitions, n8n workflow for automated code review summaries, and before/after delivery metrics from team adoption.</div>
+      <div class="project-stack">
+        <span class="stack-pill">Claude Code</span>
+        <span class="stack-pill">n8n</span>
+        <span class="stack-pill">Java</span>
+        <span class="stack-pill">Automation</span>
+      </div>
+      <a href="https://github.com/Shimali" class="project-link">View on GitHub ↗</a>
+      <div class="project-arrow">↗</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact-section">
+  <div class="section-header">
+    <span class="section-num">04 —</span>
+    <h2 class="section-title">Impact by Numbers</h2>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-cell">
+      <div class="impact-number">50<span>%</span></div>
+      <div class="impact-label">Faster delivery</div>
+      <div class="impact-desc">AI-assisted development workflow introduced at Cognizant</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-number">70<span>%</span></div>
+      <div class="impact-label">Effort saved</div>
+      <div class="impact-desc">Java 21 migration using custom Claude Code skill</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-number">7</div>
+      <div class="impact-label">Engineers led</div>
+      <div class="impact-desc">As Technical Lead & Scrum Master at Cognizant</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-number">2<span>×</span></div>
+      <div class="impact-label">Innovation grants</div>
+      <div class="impact-desc">Won two HID Global internal innovation contest awards</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-number">2</div>
+      <div class="impact-label">Engineers promoted</div>
+      <div class="impact-desc">Junior → mid-level through active mentorship</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-number">7<span>+</span></div>
+      <div class="impact-label">Years experience</div>
+      <div class="impact-desc">Java / Spring Boot / Microservices / AWS</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section class="certs-section">
+  <div class="section-header">
+    <span class="section-num" style="color:var(--gold);">05 —</span>
+    <h2 class="section-title">Certifications & Education</h2>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-badge">☁</div>
+      <div>
+        <div class="cert-name">AWS Certified Cloud Practitioner</div>
+        <div class="cert-issuer">Amazon Web Services</div>
+        <div class="cert-validity">Valid Jun 2024 → Jun 2027</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge">⚡</div>
+      <div>
+        <div class="cert-name">Certified SAFe 5 Scrum Master</div>
+        <div class="cert-issuer">Scaled Agile, Inc.</div>
+        <div class="cert-validity">Nov 2022 → Nov 2023</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge">🎓</div>
+      <div>
+        <div class="cert-name">B.E. Computer Science & Engineering</div>
+        <div class="cert-issuer">Dr NGP Institute of Technology · Coimbatore</div>
+        <div class="cert-validity">Graduated Apr 2018 · GPA 78%</div>
+      </div>
+    </div>
+    <div class="cert-card" style="background:#111;">
+      <div class="cert-badge" style="background:#1B5EA6;">→</div>
+      <div>
+        <div class="cert-name" style="color:#aaa; font-style:italic;">Next target</div>
+        <div class="cert-issuer" style="color:#555;">AWS Solutions Architect Associate</div>
+        <div class="cert-validity">In progress · 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / FOOTER -->
+<section class="footer-cta" id="contact">
+  <h2>Let's build something<br><em>remarkable together.</em></h2>
+  <p>Open to Senior / Lead Backend Engineering roles · Dubai, UAE · Available for immediate relocation</p>
+  <div class="footer-links">
+    <a href="mailto:shimalisha18@gmail.com" class="footer-link white">✉ shimalisha18@gmail.com</a>
+    <a href="https://www.linkedin.com/in/shimalisha/" target="_blank" class="footer-link ghost">LinkedIn ↗</a>
+    <a href="https://github.com/Shimali" target="_blank" class="footer-link ghost">GitHub ↗</a>
+    <a href="tel:+919944914302" class="footer-link ghost">+91 99449 14302</a>
+  </div>
+</section>
+
+<div class="footer-bottom">
+  <p>© 2026 Shimali Thabassum S</p>
+  <p>Senior Software Engineer · Java / Spring Boot · Dubai-ready</p>
+</div>
+
+</body>
+</html>
